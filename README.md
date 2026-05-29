@@ -41,6 +41,7 @@ The Pakistani payments stack is fragmented and English-language documentation fo
 | `jazzcash_charge_mobile_wallet` | Server-to-server MWALLET charge. Customer authorizes via MPIN on their phone. |
 | `jazzcash_inquire_transaction` | Status lookup by `pp_TxnRefNo`. |
 | `jazzcash_refund_transaction` | Full or partial refund (requires merchant role). |
+| `jazzcash_verify_ipn_signature` | Verifies `pp_SecureHash` on JazzCash callback/IPN fields without returning secrets. |
 | `jazzcash_environment_info` | Reports active environment, endpoint URLs, and which credentials are present. **Never returns secrets.** |
 
 All amounts are passed as **PKR paisa** (rupees × 100) to avoid float rounding.
@@ -155,7 +156,7 @@ If you find a security issue, please open a private advisory on GitHub rather th
 ## Roadmap
 
 - [ ] Card / Tokenization tools (Authorize, Capture, Retrieve/Delete Token)
-- [ ] IPN webhook signature-verification helper
+- [x] IPN webhook signature-verification helper via `jazzcash_verify_ipn_signature`
 - [ ] Voucher / OTC payment flow
 - [ ] CLI (`mcp-jazzcash inspect`) for hash debugging
 - [ ] Published npm package + automated releases
