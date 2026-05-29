@@ -4,6 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { loadConfig } from "./config.js";
 import { JazzCashClient } from "./client.js";
+import { verifyIpnSignature } from "./signature.js";
 
 const config = loadConfig();
 const client = new JazzCashClient(config);
@@ -20,6 +21,8 @@ const ppmpfShape = {
   ppmpf_4: z.string().max(50).optional(),
   ppmpf_5: z.string().max(50).optional(),
 };
+
+const ipnFieldValue = z.union([z.string(), z.number(), z.null()]);
 
 server.registerTool(
   "jazzcash_create_hosted_checkout",
@@ -127,6 +130,32 @@ server.registerTool(
       description: args.description,
     });
     return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
+  },
+);
+
+server.registerTool(
+  "jazzcash_verify_ipn_signature",
+  {
+    title: "Verify JazzCash IPN signature",
+    description:
+      "Verifies pp_SecureHash for JazzCash callback/IPN fields using the configured Integrity Salt. Ignores non-JazzCash body fields and never returns secrets.",
+    inputSchema: {
+      fields: z.record(ipnFieldValue).describe("JazzCash callback/IPN fields, including pp_SecureHash."),
+    },
+  },
+  async (args) => {
+    const result = verifyIpnSignature(args.fields, config.integritySalt);
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          valid: result.valid,
+          reason: result.reason,
+          checked_field_count: result.checkedFieldCount,
+          ignored_field_keys: result.ignoredFieldKeys,
+        }, null, 2),
+      }],
+    };
   },
 );
 
