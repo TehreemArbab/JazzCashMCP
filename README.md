@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/tehreemarbab-jazzcashmcp-badge.png)](https://mseep.ai/app/tehreemarbab-jazzcashmcp)
+
 # mcp-jazzcash
 
 [![npm version](https://img.shields.io/badge/npm-mcp--jazzcash-cb3837?logo=npm)](https://www.npmjs.com/package/mcp-jazzcash)
